@@ -120,7 +120,7 @@
         <div class="section-top"><div><div class="kicker">A little about me</div><h2>Business context.<br>Analytical thinking.</h2></div><p class="section-note">Connecting the question behind the data to the insight that moves work forward.</p></div>
         <div class="about-grid">
           <div class="about-copy">
-            <p>I'm a <strong>Data Analyst in the manufacturing industry</strong> with 7–12 months of professional experience and a background in commerce and business analytics. I work with business data to understand performance, identify patterns and make reporting more useful for decision-making.</p>
+            <p>I'm a <strong>Data Analyst in the manufacturing industry</strong> with <span id="experienceAbout">7 months</span> of professional experience and a background in commerce and business analytics. I work with business data to understand performance, identify patterns and make reporting more useful for decision-making.</p>
             <p>My approach combines analytical tools with an understanding of how businesses operate. I enjoy turning raw information into clear reporting, building dashboards that answer practical questions, and finding opportunities to simplify repetitive work.</p>
             <p>My focus is on <strong>Power BI dashboards, reporting automation and manufacturing analytics</strong>. I use structured problem-solving and practical analysis to help teams understand performance and make better decisions.</p>
           </div>
@@ -137,7 +137,7 @@
       <div class="wrap">
         <div class="section-top"><div><div class="kicker">Professional experience</div><h2>Turning analysis into action</h2></div><p class="section-note">My current role and the areas where I contribute to business reporting and operational insight.</p></div>
         <div class="experience-card">
-          <div class="experience-head"><div><div class="role">Data Analyst</div><div class="company">Manufacturing industry · Current role</div></div><div class="duration">7–12 months experience</div></div>
+          <div class="experience-head"><div><div class="role">Data Analyst</div><div class="company">Manufacturing industry · Current role</div></div><div class="duration"><span id="experienceDuration">7 months</span> experience</div></div>
           <p class="experience-intro">Supporting data-driven decisions by translating business and operational data into useful reporting, dashboards and analysis.</p>
           <div class="highlights">
             <div class="highlight"><span class="highlight-num">01</span><div><strong>Power BI dashboards</strong><p>Developing interactive dashboards to monitor business performance and make key metrics easier to explore.</p></div></div>
@@ -209,6 +209,18 @@
   <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Muhammed Faris</span><span>Thoughtful analysis. Clearer decisions.</span></div></footer>
   <script>
     document.getElementById('year').textContent=new Date().getFullYear();
+
+    // Automatically calculate completed experience months from the joining date.
+    const joiningDate=new Date(2026,3,8); // 8 April 2026 (month is zero-based)
+    const today=new Date();
+    let experienceMonths=(today.getFullYear()-joiningDate.getFullYear())*12
+      +(today.getMonth()-joiningDate.getMonth());
+    if(today.getDate()<joiningDate.getDate()) experienceMonths--;
+    experienceMonths=Math.max(0,experienceMonths);
+    const experienceLabel=experienceMonths+' '+(experienceMonths===1?'month':'months');
+    document.getElementById('experienceDuration').textContent=experienceLabel;
+    document.getElementById('experienceAbout').textContent=experienceLabel;
+
     const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
     menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';});
     navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
